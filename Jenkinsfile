@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        DEPLOY_HOST = 'FLASK_EC2_PUBLIC_IP'
+        DEPLOY_HOST = 'FLASK_EC2_13.235.61.184'
         DEPLOY_USER = 'ubuntu'
         APP_DIR = '/home/ubuntu/wards_drains'
         BRANCH = 'main'
@@ -42,7 +42,7 @@ pipeline {
                 sshagent(credentials: ['flask-ec2-ssh']) {
                     sh '''
                         ssh -o BatchMode=yes \
-                        ubuntu@$DEPLOY_HOST \
+                        ubuntu@$FLAK_EC2_13.235.61.184 \
                         "set -e &&
                          cd $APP_DIR &&
                          git fetch origin $BRANCH &&
