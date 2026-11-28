@@ -52,41 +52,41 @@ pipeline {
                             "${DEPLOY_USER}@${DEPLOY_HOST}" \
                             "APP_DIR='${APP_DIR}' BRANCH='${BRANCH}' bash -s" <<'REMOTE'
 
-                        set -eu
+set -eu
 
-                        echo "Connected to Flask EC2"
+echo "Connected to Flask EC2"
 
-                        cd "$APP_DIR"
+cd "$APP_DIR"
 
-                        echo "Pulling latest code from GitHub"
+echo "Pulling latest code from GitHub"
 
-                        git fetch origin "$BRANCH"
-                        git reset --hard "origin/$BRANCH"
+git fetch origin "$BRANCH"
+git reset --hard "origin/$BRANCH"
 
-                        echo "Setting up Python virtual environment"
+echo "Setting up Python virtual environment"
 
-                        if ! python3 -m venv .venv; then
-                            sudo apt-get update
-                            sudo apt-get install -y python3-venv
-                            python3 -m venv .venv
-                        fi
+if ! python3 -m venv .venv; then
+    sudo apt-get update
+    sudo apt-get install -y python3-venv
+    python3 -m venv .venv
+fi
 
-                        echo "Installing Python dependencies"
+echo "Installing Python dependencies"
 
-                        .venv/bin/python -m pip install --upgrade pip
-                        .venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -r requirements.txt
 
-                        echo "Restarting Flask application"
+echo "Restarting Flask application"
 
-                        sudo /usr/bin/systemctl restart wards-drains
+sudo /usr/bin/systemctl restart wards-drains
 
-                        echo "Checking Flask service status"
+echo "Checking Flask service status"
 
-                        sudo /usr/bin/systemctl is-active --quiet wards-drains
+sudo /usr/bin/systemctl is-active --quiet wards-drains
 
-                        echo "Flask application deployed successfully"
+echo "Flask application deployed successfully"
 
-                        REMOTE
+REMOTE
                     '''
                 }
             }
